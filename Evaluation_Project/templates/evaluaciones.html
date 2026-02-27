@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-3">
+    Evaluaciones de {{ docente.nombre }}
+</h3>
+
+<div class="mb-3">
+    {% if promedio_calificacion %}
+        <div class="alert alert-info">
+            <strong>Promedio:</strong>
+            {{ promedio_calificacion|floatformat:2 }}
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            Este docente aún no tiene evaluaciones.
+        </div>
+    {% endif %}
+</div>
+
+{% if evaluaciones %}
+    <div class="list-group">
+        {% for evaluacion in evaluaciones %}
+            <div class="list-group-item mb-2 shadow-sm">
+                <h6>
+                    {{ evaluacion.estudiante.username }}
+                    - ⭐ {{ evaluacion.calificacion }}
+                </h6>
+                <p>{{ evaluacion.comentario }}</p>
+                <small class="text-muted">
+                    {{ evaluacion.fecha_creacion }}
+                </small>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<a href="{% url 'lista_docentes' %}"  class="btn btn-secondary mt-3">
+    Volver a docentes
+</a>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Lista de Docentes</h2>
+
+{% if docentes %}
+    <div class="row">
+        {% for docente in docentes %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ docente.nombre }}
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            {{ docente.correo }}
+                        </p>
+
+                        <a href="{% url 'evaluar_docente' docente.id %}"
+                           class="btn btn-success btn-sm">
+                            Evaluar
+                        </a>
+
+                        <a href="{% url 'evaluaciones_docente' docente.id %}"
+                           class="btn btn-primary btn-sm">
+                            Ver Evaluaciones
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        No hay docentes registrados.
+    </div>
+{% endif %}
+
+{% endblock %}
